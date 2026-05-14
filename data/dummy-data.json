@@ -1,0 +1,50 @@
+{
+  "columns": [
+    { "id": "backlog", "title": "Backlog" },
+    { "id": "todo", "title": "To Do" },
+    { "id": "inprogress", "title": "In Progress" },
+    { "id": "review", "title": "Review" },
+    { "id": "completed", "title": "Completed" }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "columnId": "todo",
+      "title": "Design landing page hero",
+      "description": "Create modern hero with CTA and trust section",
+      "priority": "high",
+      "dueDate": "2026-05-12",
+      "tags": ["design", "frontend"],
+      "assignee": "Nupur",
+      "checklistProgress": 40,
+      "createdAt": "2026-05-07",
+      "color": "#7c5cff"
+    },
+    {
+      "id": "t2",
+      "columnId": "inprogress",
+      "title": "Implement drag and drop",
+      "description": "Task card move across columns",
+      "priority": "medium",
+      "dueDate": "2026-05-10",
+      "tags": ["javascript", "ux"],
+      "assignee": "Alex",
+      "checklistProgress": 65,
+      "createdAt": "2026-05-07",
+      "color": "#31d0aa"
+    },
+    {
+      "id": "t3",
+      "columnId": "review",
+      "title": "QA responsive board layout",
+      "description": "Test board on tablet and mobile breakpoints",
+      "priority": "low",
+      "dueDate": "2026-05-09",
+      "tags": ["qa", "responsive"],
+      "assignee": "Mira",
+      "checklistProgress": 90,
+      "createdAt": "2026-05-07",
+      "color": "#ffbe55"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KanbanFlow Pro</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/animation.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div id="particles" aria-hidden="true"></div>
+
+  <div id="loader" class="loader">
+    <div class="spinner"></div>
+    <p>Loading KanbanFlow Pro...</p>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar glass" id="sidebar">
+      <div class="brand">
+        <h1>KanbanFlow</h1>
+        <p>Plan. Track. Deliver.</p>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active">Board</button>
+        <!-- <button class="nav-btn">Analytics</button>
+        <button class="nav-btn">Timeline</button>
+        <button class="nav-btn">Settings</button> -->
+      </nav>
+
+      <div class="quote-widget card">
+        <h3>Daily Quote</h3>
+        <p id="dailyQuote"></p>
+      </div>
+
+      <div class="theme-control card">
+        <h3>Theme</h3>
+        <button id="themeToggle" class="btn small">Toggle Dark / Light</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <header class="topbar glass">
+        <div class="topbar-left">
+          <button id="mobileSidebarToggle" class="btn small">☰</button>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search tasks..." />
+        </div>
+
+        <div class="topbar-right">
+          <select id="priorityFilter" class="select">
+            <option value="all">All Priority</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+
+          <select id="statusFilter" class="select">
+            <option value="all">All Status</option>
+          </select>
+
+          <button id="shortcutsBtn" class="btn small">Shortcuts</button>
+          <button id="saveBoardBtn" class="btn small">Save</button>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats-grid">
+        <article class="stat-card glass">
+          <h4>Total Tasks</h4>
+          <p id="statTotal">0</p>
+        </article>
+        <article class="stat-card glass">
+          <h4>Completed</h4>
+          <p id="statCompleted">0</p>
+        </article>
+        <article class="stat-card glass">
+          <h4>Overdue</h4>
+          <p id="statOverdue">0</p>
+        </article>
+        <article class="stat-card glass">
+          <h4>Productivity Score</h4>
+          <p id="statScore">0%</p>
+        </article>
+      </section>
+
+      <!-- Board controls -->
+      <section class="board-controls">
+        <button id="addColumnBtn" class="btn">+ Add Column</button>
+        <button id="bulkDeleteBtn" class="btn danger">Delete Selected</button>
+      </section>
+
+      <!-- Kanban Board -->
+      <section id="board" class="kanban-board" aria-label="Kanban Board"></section>
+
+      <!-- Activity Timeline -->
+      <section class="timeline glass">
+        <h3>Activity Timeline</h3>
+        <ul id="activityList"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button id="fabNewTask" class="fab" title="New Task (N)">＋</button>
+
+  <!-- Task Modal -->
+  <dialog id="taskModal" class="modal glass">
+    <form id="taskForm">
+      <h2 id="taskModalTitle">New Task</h2>
+
+      <input type="hidden" id="taskId" />
+      <input type="hidden" id="taskColumnId" />
+
+      <label>Title
+        <input id="taskTitle" required maxlength="80" />
+      </label>
+
+      <label>Description
+        <textarea id="taskDescription" rows="3"></textarea>
+      </label>
+
+      <div class="grid-2">
+        <label>Priority
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+
+        <label>Due Date
+          <input id="taskDueDate" type="date" />
+        </label>
+      </div>
+
+      <label>Tags (comma separated)
+        <input id="taskTags" placeholder="ui, api, bug" />
+      </label>
+
+      <div class="grid-2">
+        <label>Assignee
+          <input id="taskAssignee" placeholder="Alex" />
+        </label>
+
+        <label>Checklist Progress (%)
+          <input id="taskChecklist" type="number" min="0" max="100" value="0" />
+        </label>
+      </div>
+
+      <label>Label Color
+        <input id="taskColor" type="color" value="#7c5cff" />
+      </label>
+
+      <menu class="modal-actions">
+        <button type="button" class="btn ghost" id="cancelTaskBtn">Cancel</button>
+        <button type="submit" class="btn">Save Task</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <!-- Shortcuts modal -->
+  <dialog id="shortcutsModal" class="modal glass">
+    <h2>Keyboard Shortcuts</h2>
+    <table class="shortcuts-table">
+      <tr><td>N</td><td>New Task</td></tr>
+      <tr><td>F</td><td>Focus Search</td></tr>
+      <tr><td>D</td><td>Toggle Theme</td></tr>
+      <tr><td>Delete</td><td>Delete Selected Task</td></tr>
+      <tr><td>Ctrl + S</td><td>Save Board</td></tr>
+    </table>
+    <button id="closeShortcutsBtn" class="btn">Close</button>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
